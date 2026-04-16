@@ -1,0 +1,10 @@
+data/
+output/
+.env
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+*.db
+# SearXNG — settings.yml contains a generated secret key
+searxng/settings.yml

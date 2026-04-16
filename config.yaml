@@ -1,0 +1,202 @@
+# =====================================================================
+# Topic Watch -- configuration par defaut
+# Copier ce fichier et personnaliser pour votre sujet.
+# Lancement : python watch.py --config mon-sujet.yaml
+#
+# Les flux RSS, comptes Twitter et sources sociales pre-remplis
+# ci-dessous constituent une base eprouvee (portee de ramf-watch)
+# couvrant la presse francaise grand public + medias d'opinion.
+# Adaptez les sections KEYWORDS, QUERIES et EXCLUSIONS a votre sujet.
+# =====================================================================
+
+project_name: "My Topic Watch"
+project_slug: "my-topic"
+
+
+# ---------------------------------------------------------------------
+# FILTRE DE PERTINENCE
+# Un article est conserve si :
+#   1. standalone_triggers : un seul terme matche (substring)
+#   2. anchor_terms score  : >= anchor_score_threshold termes matchent
+# ---------------------------------------------------------------------
+
+standalone_triggers:
+  - "my specific topic"
+  - "unique acronym"
+
+anchor_terms:
+  - "term a"
+  - "term b"
+  - "term c"
+  - "location or context"
+
+anchor_score_threshold: 2
+
+
+# ---------------------------------------------------------------------
+# CLASSIFICATION SENTIMENT
+# ---------------------------------------------------------------------
+
+positive_terms:
+  - "apaisement"
+  - "dialogue"
+  - "reussite"
+  - "soutien"
+  - "constructif"
+  - "fraternite"
+  - "solidarite"
+
+negative_terms:
+  - "menace"
+  - "attaque"
+  - "haine"
+  - "polemique"
+  - "scandale"
+  - "radical"
+  - "danger"
+  - "boycott"
+  - "controverse"
+
+
+# ---------------------------------------------------------------------
+# CLASSIFICATION RISQUE
+# ---------------------------------------------------------------------
+
+risk_terms:
+  - "menace"
+  - "securite"
+  - "violence"
+  - "agression"
+  - "attaque"
+  - "manifestation"
+  - "blocage"
+  - "expulsion"
+  - "haine"
+  - "interdiction"
+  - "arrete"
+  - "ordre public"
+  - "prefet"
+  - "prefecture"
+  - "annulation"
+  - "fermeture"
+  - "forces de l'ordre"
+
+mobilization_signals:
+  - "on y sera"
+  - "on sera la"
+  - "rendez-vous le"
+  - "contre-manifestation"
+  - "contre manifestation"
+  - "on descend"
+  - "on se mobilise"
+
+risk_overrides: {}
+  # "Nom d'un acteur dangereux": critical
+
+
+# ---------------------------------------------------------------------
+# REQUETES DE RECHERCHE
+# Adapter au sujet -- les operateurs Boolean fonctionnent partout.
+# ---------------------------------------------------------------------
+
+search_queries:
+  news:
+    - '"my specific topic" 2026'
+    - '"unique acronym" (ban OR protest OR controversy)'
+
+  web:
+    - 'site:x.com ("my specific topic" OR "unique acronym")'
+    - 'site:facebook.com ("my specific topic")'
+    - 'site:tiktok.com ("my specific topic" OR "unique acronym")'
+
+  twitter:
+    - '"my specific topic" lang:fr'
+    - '#UniqueHashtag lang:fr'
+
+  mobilization: []
+
+
+# ---------------------------------------------------------------------
+# FLUX RSS -- BASE PRESSE FRANCAISE
+# Heritage de ramf-watch. Tous ces flux sont filtres par event_relevant()
+# apres recuperation : seuls les articles relatifs a votre sujet passent.
+# ---------------------------------------------------------------------
+
+# Medias d'opinion / reinfosphere / presse identitaire
+hostile_rss_feeds:
+
+
+# Presse nationale et regionale grand public
+news_rss_feeds:
+  # Le Parisien
+  - "https://www.leparisien.fr/politique/rss.xml"
+  - "https://www.leparisien.fr/france/rss.xml"
+  - "https://www.leparisien.fr/faits-divers/rss.xml"
+  # Le Monde
+  - "https://www.lemonde.fr/rss/une.xml"
+  - "https://www.lemonde.fr/societe/rss_full.xml"
+  # Le Figaro
+  - "https://www.lefigaro.fr/rss/figaro_politique.xml"
+  - "https://www.lefigaro.fr/rss/figaro_flash-actu.xml"
+  - "https://www.lefigaro.fr/rss/figaro_actualite-france.xml"
+  - "https://www.lefigaro.fr/rss/figaro_vox.xml"
+  # Liberation
+  - "https://www.liberation.fr/arc/outboundfeeds/rss/?outputType=xml"
+  - "https://www.liberation.fr/arc/outboundfeeds/rss/category/france/?outputType=xml"
+  # France Televisions Info
+  - "https://www.francetvinfo.fr/politique.rss"
+  - "https://www.francetvinfo.fr/france.rss"
+  # BFM TV
+  - "https://www.bfmtv.com/rss/news-24-7/"
+  # L'Express
+  - "https://www.lexpress.fr/rss/alaune.xml"
+  # HuffPost France
+  - "https://www.huffingtonpost.fr/feeds/index.xml"
+  # L'Obs
+  - "https://www.nouvelobs.com/rss.xml"
+  # France 24
+  - "https://www.france24.com/fr/rss"
+  # Regionaux
+  - "https://www.ouest-france.fr/rss/france"
+  - "https://www.sudouest.fr/rss.xml"
+
+
+# ---------------------------------------------------------------------
+# COMPTES TWITTER SURVEILLES PAR TIMELINE
+# Heritage de ramf-watch -- adapter selon le sujet
+# ---------------------------------------------------------------------
+
+twitter_accounts:
+
+
+
+# ---------------------------------------------------------------------
+# ACTEURS ET REQUETES CROISEES (auto-generees)
+# target_actors x event_join_terms --> requetes news + web
+# social_actors x event_join_terms --> requetes site:x.com / fb / insta / tiktok
+# ---------------------------------------------------------------------
+
+target_actors: []
+  # - "Prenom Nom"
+  # - "Nom d'organisation"
+
+social_actors:
+
+
+event_join_terms: []
+  # - '"my specific topic"'
+  # - '"unique acronym"'
+
+
+# ---------------------------------------------------------------------
+# EXCLUSIONS
+# Regex Python matchees sur "url title" -- article ecarte si match.
+# Utile pour exclure les comptes officiels de l'org surveillee,
+# les pages de decouverte TikTok, les CDN, etc.
+# ---------------------------------------------------------------------
+
+excluded_url_patterns:
+  - "tiktok\\.com/api/"
+  - "tiktok\\.com/oembed"
+  - "tiktok\\.com/discover/"
+  - "tiktok\\.com/tag/"

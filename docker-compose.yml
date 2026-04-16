@@ -1,0 +1,53 @@
+services:
+
+  # ── SearXNG (web/social search backend) ──────────────────────────────────
+  searxng:
+    image: searxng/searxng:latest
+    container_name: topic-watch-searxng
+    restart: unless-stopped
+    # Expose only on localhost so it is not reachable from the internet.
+    # Remove or change the binding if you access it from another host.
+    ports:
+      - "127.0.0.1:8889:8080"
+    volumes:
+      - ./searxng:/etc/searxng:rw
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8889/
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ── topic-watch daemon ────────────────────────────────────────────────────
+  topic-watch:
+    build: .
+    container_name: topic-watch
+    restart: unless-stopped
+    # Load secrets and config from .env (copy from .env.example to start)
+    env_file: .env
+    environment:
+      # Override SEARX_BASE to use the internal Docker network hostname.
+      # This takes precedence over whatever is set in .env.
+      - SEARX_BASE=http://searxng:8080
+      # Change interval (seconds) without rebuilding the image:
+      # - RUN_INTERVAL_SECONDS=1800
+    volumes:
+      # Config file — edit on the host, no rebuild needed
+      - ./config.yaml:/app/config.yaml:ro
+      # Persistent data: SQLite DB + digest outputs
+      - ./data:/app/data
+      - ./output:/app/output
+    depends_on:
+      - searxng
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,12 @@
+[Unit]
+Description=Topic Watch — collect and alert run
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=__INSTALL_DIR__
+ExecStart=__INSTALL_DIR__/.venv/bin/python watch.py --config __CONFIG__ --mode collect
+ExecStartPost=__INSTALL_DIR__/.venv/bin/python watch.py --config __CONFIG__ --mode alerts --send-telegram
+StandardOutput=journal
+StandardError=journal

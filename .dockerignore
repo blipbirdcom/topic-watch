@@ -1,0 +1,23 @@
+# Never bake secrets into the image
+.env
+
+# Runtime data (mounted as volumes at runtime)
+data/
+output/
+
+# SearXNG settings contain the generated secret key
+searxng/settings.yml
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Development / host tooling
+.git/
+.gitignore
+*.md
+*.sh
+topic-watch.service
+topic-watch.timer
